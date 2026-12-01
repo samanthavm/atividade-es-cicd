@@ -35,7 +35,8 @@ jobs:
       - name: Smoke test
         run: |
           docker run -d --name api-test -p 8000:8000 $IMAGE_NAME:${{ github.sha }}
-          curl -fsS --retry 10 --retry-delay 1 --retry-connrefused http://localhost:8000/health
+          sleep 3
+          curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8000/health
       - name: Push
         run: |
           docker push $IMAGE_NAME:${{ github.sha }}
