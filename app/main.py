@@ -17,3 +17,6 @@ def hello(name: str = "world"):
 @app.post("/echo")
 def echo(payload: EchoIn):
     return {"text": payload.text, "length": len(payload.text)}
+@app.get("/sum")
+def sum_numbers(a: float, b: float):
+    return {"result": a + b}
